@@ -1,0 +1,27 @@
+dataset:
+  images_dir: "images/train"
+  annotations_dir: "annotations/train"
+  classes:
+    - "with_mask"
+    - "without_mask"
+    - "mask_weared_incorrect"
+  num_classes: 3
+
+
+yolo:
+  model_path: "D:/project/Python/DL(Mostafa saad)/Project/Mask_detection/yolov12l-face.pt"
+  conf: 0.5   # confidence threshold for detection
+
+training:
+  freeze_backbone: False
+  batch_size: 2
+  num_workers: 4
+  shuffle: true
+  epochs: 100
+  lr: 0.0004
+  device: "cuda"
+  save_dir: "checkpoints"
+
+val:
+  images_dir: "images/val"
+  annotations_dir: "annotations/val"
